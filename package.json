@@ -1,0 +1,32 @@
+{
+  "name": "opengravity",
+  "version": "1.0.0",
+  "description": "Personal AI Agent",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.17.0",
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@modelcontextprotocol/server-everything": "^2026.1.26",
+    "dotenv": "^16.4.5",
+    "duck-duck-scrape": "^2.2.7",
+    "duckduckgo-websearch": "^0.1.7",
+    "firebase-admin": "^13.7.0",
+    "groq-sdk": "^0.9.1",
+    "mcp-server-fetch-typescript": "^0.1.1",
+    "puppeteer": "^24.39.1",
+    "telegraf": "^4.16.3",
+    "weather-js": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^20.14.9",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.4"
+  }
+}

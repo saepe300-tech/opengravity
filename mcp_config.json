@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "everything": {
+      "command": "node",
+      "args": ["node_modules/@modelcontextprotocol/server-everything/dist/index.js"]
+    },
+    "fetch": {
+      "command": "node",
+      "args": ["node_modules/mcp-server-fetch-typescript/build/index.js"]
+    }
+  }
+}
