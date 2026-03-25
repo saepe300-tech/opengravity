@@ -32,7 +32,7 @@ function getConfig(): Config {
     llm: {
       groqApiKey: GROQ_API_KEY || '',
       openrouterApiKey: process.env.OPENROUTER_API_KEY || '',
-      openrouterModel: process.env.OPENROUTER_MODEL || 'meta-llama/llama-3.1-8b-instruct:free',
+      openrouterModel: process.env.OPENROUTER_MODEL || 'google/gemini-2.5-flash',
     },
     dbPath: process.env.DB_PATH || './memory.db',
     googleCredentialsPath: process.env.GOOGLE_APPLICATION_CREDENTIALS || './service-account.json',

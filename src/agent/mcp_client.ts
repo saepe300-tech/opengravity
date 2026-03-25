@@ -32,10 +32,18 @@ export async function initMcpServers() {
           { capabilities: {} }
         );
 
-        await client.connect(transport);
-        
-        // List tools from the server
-        const { tools } = await client.listTools();
+        // Utility to wrap server initialization with a timeout
+        const initializeServer = async () => {
+          await client.connect(transport);
+          const { tools } = await client.listTools();
+          return tools;
+        };
+
+        const timeoutPromise = new Promise((_, reject) => 
+          setTimeout(() => reject(new Error(`Initialization timeout for MCP server ${name}`)), 15000)
+        );
+
+        const tools = await Promise.race([initializeServer(), timeoutPromise]) as any[];
         
         for (const tool of tools) {
           console.log(`   🧰 Registering tool: ${tool.name} from ${name}`);
@@ -61,7 +69,7 @@ export async function initMcpServers() {
         
         console.log(`✅ MCP Server ${name} connected and tools registered.`);
       } catch (err: any) {
-        console.error(`❌ Failed to connect to MCP server "${name}":`, err.message || err);
+        console.error(`❌ Failed to initialize MCP server "${name}":`, err.message || err);
         // Continue to the next server instead of breaking the whole initialization
       }
     }

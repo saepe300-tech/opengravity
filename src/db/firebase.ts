@@ -5,11 +5,24 @@ import { existsSync } from 'fs';
 
 // Initialize Firebase Admin
 const serviceAccountPath = resolve(process.cwd(), config.googleCredentialsPath);
+const envCredentials = process.env.GOOGLE_CREDENTIALS_JSON;
 
-if (existsSync(serviceAccountPath)) {
+if (envCredentials) {
+  try {
+    const parsedCredentials = JSON.parse(envCredentials);
+    admin.initializeApp({
+      credential: admin.credential.cert(parsedCredentials)
+    });
+    console.log('Firebase initialized from GOOGLE_CREDENTIALS_JSON environment variable.');
+  } catch (e: any) {
+    console.error('CRITICAL: Failed to parse GOOGLE_CREDENTIALS_JSON:', e.message);
+    admin.initializeApp();
+  }
+} else if (existsSync(serviceAccountPath)) {
   admin.initializeApp({
     credential: admin.credential.cert(serviceAccountPath)
   });
+  console.log('Firebase initialized from local service-account file.');
 } else {
   console.error(`CRITICAL: Firebase service account file not found at ${serviceAccountPath}`);
   console.warn('The agent will attempt to use Application Default Credentials (ADC) if available.');

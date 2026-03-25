@@ -14,6 +14,7 @@ export async function getLLMCompletion(messages: ChatCompletionMessageParam[], t
     const completionOptions: any = {
       model: DEFAULT_MODEL,
       messages: messages,
+      max_tokens: 4096,
       ...(tools.length > 0 && { tools, tool_choice: 'auto' }),
     };
 
@@ -51,6 +52,7 @@ async function getOpenRouterCompletion(messages: ChatCompletionMessageParam[]): 
   const completionOptions: any = {
     model: config.llm.openrouterModel,
     messages: messages,
+    max_tokens: 4096,
     ...(tools.length > 0 && { tools, tool_choice: 'auto' }),
   };
 
